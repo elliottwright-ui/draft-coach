@@ -1,0 +1,18 @@
+# Changelog
+
+Changes are grouped by public milestone. See the [commit history](https://github.com/elliottwright-ui/draft-coach/commits/main/) for individual changes.
+
+## [1.1.0](https://github.com/elliottwright-ui/draft-coach/commit/31ad44aa67e5543362b2cbdbce3850ce5a9c4b8c)
+
+- Added offline launch for the guides and calculators, a web app manifest, install icons and an offline status footer.
+- Added caching for viewed cards and an optional resumable download for 90 thumbnails.
+- Restored the last tab and image preference. Validated saved counts while retaining the existing MH2 storage key.
+- Improved counter updates, touch feedback, reduced-motion support and scroll handling during resizing.
+- Split the original page into HTML, styles, set data, application logic and a service worker.
+
+## [Earlier MH2 releases](https://github.com/elliottwright-ui/draft-coach/commits/866801e927b29e8be6a746afd97e67e3d282c557/)
+
+- Introduced the ten colour-pair guides, deck counters and two-colour basic land calculator.
+- Added the Draft Coach logo, two-column layout and direct numeric entry.
+- Expanded card recommendations to include rares and mythics, optional images and large previews.
+- Added difficulty labels, cheap-creature goals, flexible shortage feedback and early-colour preferences.
