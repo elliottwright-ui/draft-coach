@@ -5,6 +5,8 @@
 <meta name="theme-color" content="#10161d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Draft Coach"><title>Draft Coach</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}
 body{margin:auto;background:#10161d;color:#f4f3ed;max-width:540px;padding:calc(18px + env(safe-area-inset-top)) 17px calc(36px + env(safe-area-inset-bottom));font:16px/1.4 system-ui;color-scheme:dark}
@@ -34,8 +36,56 @@ output{text-align:center;width:38px;font-weight:650;font-variant-numeric:tabular
 .primary{width:100%}
 .link{background:none;color:#b9cad9;text-decoration:underline}
 a{color:inherit}
+
+body{max-width:1030px;padding:calc(10px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));-webkit-text-size-adjust:100%}
+header{gap:9px;justify-content:flex-start;letter-spacing:-.6px}
+header img{border-radius:12px}
+header small{margin-left:auto;text-align:right;max-width:118px;font-size:10px;line-height:1.4}
+nav{margin:10px 0}
+nav button{white-space:nowrap;padding:0 4px}
+button:active{filter:brightness(1.35)}
+select{font-size:16px}
+.choice{margin:10px 0;padding:11px 14px;border-color:#ffffff26}
+.choice>div:first-child{flex:none}
+.choice:after{content:'';width:9px;height:9px;border:solid #ddd;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:5px;flex:none}
+main,.stack{display:grid;align-items:start;gap:10px;min-width:0}
+article{margin:0;padding:14px;min-width:0}
+h2{letter-spacing:1.2px}
+.row{padding:7px 0}
+.row:first-of-type{padding-top:0}
+.step button{width:46px;background:#2b3d50;color:#ffdc9e}
+.step{flex:none}
+strong{color:#ffda92;font-size:24px}
+.tip{border-left:2px solid #e5bc79;padding-left:10px}
+aside{line-height:1.5}
+.link{justify-self:center}
+@media(max-width:359px){
+ header small{max-width:82px;font-size:9px}header{font-size:21px}nav button{font-size:14px}
+ article{padding:10px}.step button{width:44px}output{width:30px}
+}
+@media(min-width:610px){
+ body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:center;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+ header small{max-width:78px}nav{margin:0}
+ #pair,main,#warning{grid-column:1/-1}
+ main{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .stack{gap:14px}
+ .choice{margin:14px 0}
+ .choice h1{font-size:25px}
+ .choice>div:nth-child(2){display:flex;flex-direction:row-reverse;align-items:center;gap:18px}
+ .step button{width:48px}
+}
+@media(min-width:820px){
+ header small{max-width:none;margin-left:10px}
+ article{padding:18px}
+ .choice{padding:9px 18px}
+ .choice h1{font-size:27px}
+}
+@media(max-height:600px){
+ .row{padding-block:5px}article{padding-block:12px}
+ .choice{margin:8px 0;padding-block:7px}
+}
 </style>
-<header>Draft Coach <small>Modern Horizons 2</small></header>
+<header><img src="apple-touch-icon.png" width="44" height="44" alt=""><span>Draft Coach</span><small>Modern Horizons 2</small></header>
 <nav></nav><div id="pair"></div><main></main><aside id="warning"></aside>
 <script>
 const colours={W:['White','Plains','#fff2ca'],U:['Blue','Island','#79caff'],B:['Black','Swamp','#b5a3c9'],R:['Red','Mountain','#ff8971'],G:['Green','Forest','#8cd9a6']}
@@ -87,27 +137,27 @@ function render(){
  $('nav').innerHTML=['Guides','Deck check','Lands'].map((n,i)=>'<button aria-pressed="'+(tab===i)+'" onclick="go('+i+')">'+n+'</button>').join('')
  $('#pair').innerHTML='<div class="choice" style="--a:'+a[2]+'22;--b:'+b[2]+'15"><div>'+[...id].map(c=>'<i style="background:'+colours[c][2]+'">'+c+'</i>').join('')+'</div><div><small>'+guild+' · '+a[0]+' / '+b[0]+'</small><h1>'+theme+'</h1></div><select aria-label="Colour pair" onchange="choose(this.selectedIndex)">'+decks.map(([pair,name,t],i)=>'<option '+(state.pair===i?'selected':'')+'>'+[...pair].map(c=>colours[c][0]).join('/')+' · '+t+'</option>').join('')+'</select></div>'
  let html=''
+ const stack=body=>'<div class="stack">'+body+'</div>'
+ const planBox=section('Game plan','<p>'+plan+'</p><small class="tip">'+trap+'</small>')
+ const picks=section('Commons & uncommons',cards.split('|').map(c=>'<div class="row">'+c+'</div>').join(''))
+ const resetButton='<button class="link" onclick="reset()">Reset '+(tab===1?'deck':'land')+' counters</button>'
  if(tab===0){
- html=section('Game plan','<p>'+plan+'</p><small>'+trap+'</small>')+
- section('Commons & uncommons',cards.split('|').map(c=>'<div class="row">'+c+'</div>').join(''))+
- section('40-card deck · rough targets',rows.map(([name,r])=>'<div class="row">'+name+'<b>'+r+'</b></div>').join(''))+
- '<button class="primary" onclick="go(1)">Check this deck →</button>'
+ html=stack(planBox+picks)+stack(section('40-card deck · rough targets',rows.map(([name,r])=>'<div class="row">'+name+'<b>'+r+'</b></div>').join(''))+
+ '<button class="primary" onclick="go(1)">Check this deck →</button>')
  }else if(tab===1){
- html='<aside>Count your likely final deck. One card can fill several roles. Early plays work on turns one or two without setup.</aside>'+
- section('40 cards · usually 23 spells and 17 lands',rows.map(([name,r],i)=>{
+ html=stack(section('40 cards · usually 23 spells and 17 lands',rows.map(([name,r],i)=>{
  let n=data().deck[i]||0,[lo,hi]=r.split('-').map(Number)
  let status=n<lo?(lo-n)+' short':n>hi?'Above range':'In range'
  return step(i,name,n,'<small class="'+(n>=lo&&n<=hi?'good':'low')+'">'+r+' · '+status+'</small>')
- }).join(''))+'<aside>These ranges are guides. Between packs, use the gaps to decide what to look for next.</aside>'
+ }).join(''))+resetButton)+stack(section('How to count','Count your likely final deck. A card can fill several roles. Early plays work on turns one or two without setup.')+picks)
  }else{
  const m=data().mana,split=lands(m)
- html=section('Mana requirements',['Total lands',a[0]+' symbols',b[0]+' symbols','Dual lands'].map((n,i)=>step(i,n,m[i])).join('')+'<small>Count coloured symbols on spells. A cost of 1'+id[0]+id[0]+' counts as two '+a[0].toLowerCase()+'. Include dual lands in the total.</small>')+
+ html=stack(section('Mana requirements',['Total lands',a[0]+' symbols',b[0]+' symbols','Dual lands'].map((n,i)=>step(i,n,m[i])).join('')+'<small>Count coloured symbols on spells. A cost of 1'+id[0]+id[0]+' counts as two '+a[0].toLowerCase()+'. Include dual lands in the total.</small>')+resetButton)+stack(
  section('Basic lands to add',split?split.map((n,i)=>'<div class="row"><b>'+[a,b][i][1]+'</b><small>'+(n+m[3])+' sources</small><strong>'+n+'</strong></div>').join('')+'<p>'+split.reduce((s,n)=>s+n,0)+' basics + '+m[3]+' duals = '+m[0]+' lands</p>':'Enter mana symbols above.')+
- '<aside>Rough split by symbol count. Each dual supplies both colours. Favour early plays when close, especially if your dual lands enter tapped. Assumes only basics and on-colour duals.</aside>'
+ '<aside>Rough split by symbol count. Each dual supplies both colours. Favour early plays when close, especially if your dual lands enter tapped. Assumes only basics and on-colour duals.</aside>')
  }
- $('main').innerHTML=html+(tab?'<button class="link" onclick="reset()">Reset '+(tab===1?'deck':'land')+' counters</button>':'')
+ $('main').innerHTML=html
 }
 render()
 </script>
 </html>
-
