@@ -8,19 +8,19 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="./styles.css?v=1.1.3">
+<link rel="stylesheet" href="./styles.css?v=1.1.4">
 <body>
 <div id="pull" role="status"><span aria-hidden="true"></span><small></small></div>
 
-<dialog id="zoom"><div class="row"><b></b><button onclick="this.closest('dialog').close()">Close</button></div><small></small><div id="face"></div></dialog>
+<dialog id="zoom" aria-labelledby="card-title"><b id="card-title"></b><small></small><div id="face"></div><button onclick="this.closest('dialog').close()">Close</button></dialog>
 <header><img src="apple-touch-icon.png" width="44" height="44" alt=""><span>Draft Coach</span><small>Modern Horizons 2</small></header>
 <nav></nav><div id="pair"></div><main></main><aside id="warning"></aside>
 
-<footer>Draft Coach · MH2 · v1.1.3
+<footer>Draft Coach · MH2 · v1.1.4
  <small id="offline" role="status">Preparing offline access…</small>
  <button id="download" class="link" hidden>Save thumbnails offline</button>
  <small id="progress" role="status"></small>
 </footer>
-<script src="./mh2.js?v=1.1.3"></script>
-<script src="./app.js?v=1.1.3"></script>
+<script src="./mh2.js?v=1.1.4"></script>
+<script src="./app.js?v=1.1.4"></script>
 </body></html>

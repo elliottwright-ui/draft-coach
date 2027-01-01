@@ -2,6 +2,10 @@
 
 Changes are grouped by public milestone. See the [commit history](https://github.com/elliottwright-ui/draft-coach/commits/main/) for individual changes.
 
+## 1.1.4
+
+- Keep card previews within the screen's safe area and centre the Close button below the card so it stays clear of side status icons.
+
 ## 1.1.3
 
 - The page follows your finger and reveals a progress ring. Release a full pull to check for updates. The page stays open if the app is current.
