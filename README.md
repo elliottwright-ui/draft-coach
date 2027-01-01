@@ -15,7 +15,7 @@ A mobile draft companion for **Magic: The Gathering — Modern Horizons 2 (MH2)*
 
 Share the same link with the whole pod. Each player can use a separate device without joining a room or sharing a deck. Check with the organiser before using electronic notes at an event.
 
-**Refresh on a phone** — Scroll to the top, pull down until you see **Release to refresh**, then let go. Saved counts stay on your device. If you are offline, the current version stays open.
+**Refresh on a phone** — Scroll to the top, pull the page down until the gold ring fills, then let go. It spins while checking for updates. Saved counts stay on your device. If you are offline, the current version stays open.
 
 ## At the table
 

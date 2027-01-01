@@ -2,6 +2,10 @@
 
 Changes are grouped by public milestone. See the [commit history](https://github.com/elliottwright-ui/draft-coach/commits/main/) for individual changes.
 
+## 1.1.3
+
+- The page follows your finger and reveals a progress ring. Release a full pull to check for updates. The page stays open if the app is current.
+
 ## 1.1.2
 
 - Pull down at the top of a tab to check for updates and reload. Offline, the current session stays open.

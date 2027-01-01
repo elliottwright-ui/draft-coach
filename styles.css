@@ -115,9 +115,34 @@ body{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
  main.enter{animation:enter .14s ease-out}
 }
 
-/* Keep a single refresh gesture in both standalone and browser modes. */
-@media (pointer:coarse){
- html{overscroll-behavior-y:contain}
+/* Leave the document scrollable. Only translate the feed during a top pull. */
+@media(pointer:coarse){html{overscroll-behavior-y:none}}
+body{--drop:0px;--reveal:0}
+body>:is(header,nav,#pair,main,#warning,footer){
+ translate:0 var(--drop);
+ transition:translate .36s cubic-bezier(.2,.85,.28,1.12)
 }
-#pull{position:fixed;z-index:20;top:calc(env(safe-area-inset-top) + 6px);left:50%;transform:translate(-50%,var(--drag,0px));background:#203044;color:#ffda92;border:1px solid #536274;border-radius:24px;box-shadow:0 4px 14px #0006;padding:9px 17px;font-size:14px;font-weight:650;white-space:nowrap;pointer-events:none}
-#pull.ready{background:#ebca92;color:#171c22}
+#pull{
+ position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);
+ height:var(--drop);opacity:var(--reveal);pointer-events:none;overflow:hidden;
+ display:grid;place-items:center;
+ transition:height .36s cubic-bezier(.2,.85,.28,1.12),opacity .18s;
+}
+body.dragging>:is(header,nav,#pair,main,#warning,footer,#pull){transition:none}
+#pull span{
+ box-sizing:border-box;width:26px;height:26px;border-radius:50%;
+ background:conic-gradient(#efc987 var(--arc,0deg),#354453 0);
+ -webkit-mask:radial-gradient(circle,transparent 52%,#000 56%);
+ mask:radial-gradient(circle,transparent 52%,#000 56%);
+ transform:rotate(var(--turn,0deg))
+}
+#pull.ready span{background:conic-gradient(#ffda92 310deg,transparent 310deg)}
+#pull.busy span{animation:spin .72s linear infinite}
+@keyframes spin{to{transform:rotate(calc(var(--turn,0deg) + 360deg))}}
+#pull small{position:absolute;clip-path:inset(50%);white-space:nowrap}
+#pull.message span{display:none}
+#pull.message small{clip-path:none;color:#ffda92}
+@media(prefers-reduced-motion:reduce){
+ body>:is(header,nav,#pair,main,#warning,footer,#pull){transition:none}
+ #pull.busy span{animation:none}
+}

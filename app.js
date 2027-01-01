@@ -218,6 +218,7 @@ async function saveThumbs(){
   download.textContent='Resume saving thumbnails'
  }finally{download.disabled=false}
 }
+let updateReady=false
 async function setup(){
  if(!('serviceWorker' in navigator)||!('caches' in window))throw Error()
  const sw=navigator.serviceWorker
@@ -225,7 +226,7 @@ async function setup(){
  const reg=await sw.register('./service-worker.js',{updateViaCache:'none'})
  let updated=false
  sw.addEventListener('controllerchange',()=>{
-  if(wasControlled||updated)offline.textContent='Update ready · reopen Draft Coach'
+  if(wasControlled||updated){updateReady=true;offline.textContent='Update ready · pull down to apply'}
   updated=true
  })
  const ready=await Promise.race([sw.ready,new Promise(resolve=>setTimeout(resolve,15000))])
@@ -246,42 +247,6 @@ async function setup(){
 }
 setup().catch(()=>{offline.textContent='Offline setup unavailable · reopen online to retry'})
 
-// Pull only from the top. Leave input editing, card previews and pinch zoom alone.
-const pull=$('#pull'),threshold=88
-let gesture=null,refreshing=false
-function cancelPull(){
- gesture=null
- if(!refreshing)pull.hidden=true
-}
-function blocked(){
- return scrollY>0||$('#zoom').open||!!document.querySelector('input:focus')||!!window.getSelection()?.toString()
-}
-document.addEventListener('touchstart',e=>{
- cancelPull()
- if(refreshing||e.touches.length!==1||blocked()||e.target.closest('input,select,textarea'))return
- const t=e.touches[0]
- if(t.clientX<20||t.clientX>innerWidth-20)return
- gesture={x:t.clientX,y:t.clientY,ready:false}
-},{passive:true})
-document.addEventListener('touchmove',e=>{
- if(!gesture)return
- if(e.touches.length!==1||blocked()||!e.cancelable)return cancelPull()
- const t=e.touches[0],dy=t.clientY-gesture.y
- if(dy<=0||Math.abs(t.clientX-gesture.x)>dy)return cancelPull()
- e.preventDefault()
- gesture.ready=dy>=threshold
- pull.style.setProperty('--drag',Math.min(45,dy/2)+'px')
- pull.classList.toggle('ready',gesture.ready)
- pull.textContent=gesture.ready?'Release to refresh':'↓ Pull to refresh'
- pull.hidden=dy<8
-},{passive:false})
-document.addEventListener('touchcancel',cancelPull,{passive:true})
-document.addEventListener('touchend',e=>{
- const ready=gesture?.ready&&e.touches.length===0&&!blocked()
- cancelPull()
- if(ready)refreshApp()
-},{passive:true})
-
 async function checkForUpdate(){
  const reg=await navigator.serviceWorker?.getRegistration()
  if(!reg)return
@@ -298,22 +263,89 @@ async function checkForUpdate(){
   check()
  })
 }
+// Top-of-feed refresh. A short or reversed drag settles without an update.
+const pull=$('#pull'),hint=$('#pull small'),page=document.body
+const threshold=76
+let gesture=null,refreshing=false
+function drop(px){
+ page.style.setProperty('--drop',px+'px')
+ page.style.setProperty('--reveal',Math.min(1,px/38))
+}
+function settle(){
+ gesture=null
+ page.classList.remove('dragging')
+ if(!refreshing){
+  drop(0)
+  hint.textContent=''
+ }
+}
+function blocked(){
+ return scrollY>1||$('#zoom').open||!!document.querySelector('input:focus')||!!window.getSelection()?.toString()
+}
+document.addEventListener('touchstart',e=>{
+ settle()
+ if(refreshing||e.touches.length!==1||blocked()||e.target.closest('input,textarea'))return
+ const t=e.touches[0]
+ if(t.clientX<20||t.clientX>innerWidth-20)return
+ gesture={x:t.clientX,y:t.clientY,ready:false}
+},{passive:true})
+document.addEventListener('touchmove',e=>{
+ if(!gesture)return
+ if(e.touches.length!==1||blocked()||!e.cancelable)return settle()
+ const t=e.touches[0],dy=t.clientY-gesture.y
+ if(dy<=0||Math.abs(t.clientX-gesture.x)>dy)return settle()
+ e.preventDefault()
+ const ratio=dy/threshold
+ page.classList.add('dragging')
+ drop(108*(1-Math.exp(-dy/108)))
+ pull.style.setProperty('--arc',Math.min(310,ratio*310)+'deg')
+ pull.style.setProperty('--turn',Math.min(360,ratio*140)+'deg')
+ const ready=ratio>=1
+ if(ready!==gesture.ready||!hint.textContent){
+  pull.className=ready?'ready':''
+  hint.textContent=ready?'Release to refresh':'Pull to refresh'
+ }
+ gesture.ready=ready
+},{passive:false})
+document.addEventListener('touchcancel',settle,{passive:true})
+document.addEventListener('touchend',e=>{
+ const ready=gesture?.ready&&e.touches.length===0&&!blocked()
+ if(ready)refreshApp()
+ else settle()
+},{passive:true})
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 async function refreshApp(){
  refreshing=true
- pull.classList.remove('ready')
- pull.style.setProperty('--drag','10px')
- pull.hidden=false
- pull.textContent='Refreshing…'
- let timer
+ settle()
+ drop(52)
+ pull.className='ready busy'
+ hint.textContent='Refreshing'
+ let timer,apply=false
  try{
-  if(download.disabled&&!download.hidden)throw 'Finish saving thumbnails first'
+  if(!download.hidden&&download.disabled)throw 'Finish saving thumbnails first'
   if($('#warning').textContent)throw 'Unable to save · refresh paused'
   if(!navigator.onLine)throw 'Offline · using saved version'
-  await Promise.race([checkForUpdate(),new Promise((_,reject)=>{timer=setTimeout(reject,12000)})])
-  if($('#warning').textContent||$('#zoom').open||document.querySelector('input:focus')||(!download.hidden&&download.disabled))throw 'Refresh paused'
-  location.reload()
+  const sw=navigator.serviceWorker,previous=sw?.controller
+  await Promise.all([wait(650),Promise.race([
+   checkForUpdate(),new Promise((_,reject)=>{timer=setTimeout(reject,12000)})
+  ])])
+  // Static guides only need a page navigation when the installed release changed.
+  apply=updateReady||!previous||previous!==sw?.controller
+  if(!apply){
+   for(const img of document.querySelectorAll('.pick img[hidden]')){
+    img.hidden=false
+    img.src=img.src
+   }
+  }
  }catch(error){
-  pull.textContent=typeof error==='string'?error:'Couldn’t refresh · try again'
-  setTimeout(()=>{refreshing=false;cancelPull()},1800)
+  pull.className='message'
+  hint.textContent=typeof error==='string'?error:'Couldn’t refresh · try again'
+  await wait(1500)
  }finally{clearTimeout(timer)}
+ drop(0)
+ await wait(360)
+ refreshing=false
+ settle()
+ pull.className=''
+ if(apply&&!blocked()&&!$('#warning').textContent&&(download.hidden||!download.disabled))location.reload()
 }
