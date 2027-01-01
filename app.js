@@ -245,3 +245,75 @@ async function setup(){
  })
 }
 setup().catch(()=>{offline.textContent='Offline setup unavailable · reopen online to retry'})
+
+// Pull only from the top. Leave input editing, card previews and pinch zoom alone.
+const pull=$('#pull'),threshold=88
+let gesture=null,refreshing=false
+function cancelPull(){
+ gesture=null
+ if(!refreshing)pull.hidden=true
+}
+function blocked(){
+ return scrollY>0||$('#zoom').open||!!document.querySelector('input:focus')||!!window.getSelection()?.toString()
+}
+document.addEventListener('touchstart',e=>{
+ cancelPull()
+ if(refreshing||e.touches.length!==1||blocked()||e.target.closest('input,select,textarea'))return
+ const t=e.touches[0]
+ if(t.clientX<20||t.clientX>innerWidth-20)return
+ gesture={x:t.clientX,y:t.clientY,ready:false}
+},{passive:true})
+document.addEventListener('touchmove',e=>{
+ if(!gesture)return
+ if(e.touches.length!==1||blocked()||!e.cancelable)return cancelPull()
+ const t=e.touches[0],dy=t.clientY-gesture.y
+ if(dy<=0||Math.abs(t.clientX-gesture.x)>dy)return cancelPull()
+ e.preventDefault()
+ gesture.ready=dy>=threshold
+ pull.style.setProperty('--drag',Math.min(45,dy/2)+'px')
+ pull.classList.toggle('ready',gesture.ready)
+ pull.textContent=gesture.ready?'Release to refresh':'↓ Pull to refresh'
+ pull.hidden=dy<8
+},{passive:false})
+document.addEventListener('touchcancel',cancelPull,{passive:true})
+document.addEventListener('touchend',e=>{
+ const ready=gesture?.ready&&e.touches.length===0&&!blocked()
+ cancelPull()
+ if(ready)refreshApp()
+},{passive:true})
+
+async function checkForUpdate(){
+ const reg=await navigator.serviceWorker?.getRegistration()
+ if(!reg)return
+ if(!reg.installing&&!reg.waiting)await reg.update()
+ const worker=reg.installing||reg.waiting||reg.active
+ if(!worker||worker.state==='activated')return
+ // Wait for the new offline files before navigating.
+ await new Promise((resolve,reject)=>{
+  function check(){
+   if(worker.state==='activated')resolve()
+   else if(worker.state==='redundant')reject()
+   else worker.addEventListener('statechange',check,{once:true})
+  }
+  check()
+ })
+}
+async function refreshApp(){
+ refreshing=true
+ pull.classList.remove('ready')
+ pull.style.setProperty('--drag','10px')
+ pull.hidden=false
+ pull.textContent='Refreshing…'
+ let timer
+ try{
+  if(download.disabled&&!download.hidden)throw 'Finish saving thumbnails first'
+  if($('#warning').textContent)throw 'Unable to save · refresh paused'
+  if(!navigator.onLine)throw 'Offline · using saved version'
+  await Promise.race([checkForUpdate(),new Promise((_,reject)=>{timer=setTimeout(reject,12000)})])
+  if($('#warning').textContent||$('#zoom').open||document.querySelector('input:focus')||(!download.hidden&&download.disabled))throw 'Refresh paused'
+  location.reload()
+ }catch(error){
+  pull.textContent=typeof error==='string'?error:'Couldn’t refresh · try again'
+  setTimeout(()=>{refreshing=false;cancelPull()},1800)
+ }finally{clearTimeout(timer)}
+}

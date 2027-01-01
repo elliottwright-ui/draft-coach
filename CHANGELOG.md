@@ -2,6 +2,10 @@
 
 Changes are grouped by public milestone. See the [commit history](https://github.com/elliottwright-ui/draft-coach/commits/main/) for individual changes.
 
+## 1.1.2
+
+- Pull down at the top of a tab to check for updates and reload. Offline, the current session stays open.
+
 ## 1.1.1
 
 - Centre card previews in the visible screen and keep the list in place while a preview is open. Closing the preview restores focus and position to the tapped card.

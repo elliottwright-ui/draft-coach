@@ -114,3 +114,10 @@ body{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
  @keyframes enter{from{opacity:.75;transform:translateY(3px)}}
  main.enter{animation:enter .14s ease-out}
 }
+
+/* Keep a single refresh gesture in both standalone and browser modes. */
+@media (pointer:coarse){
+ html{overscroll-behavior-y:contain}
+}
+#pull{position:fixed;z-index:20;top:calc(env(safe-area-inset-top) + 6px);left:50%;transform:translate(-50%,var(--drag,0px));background:#203044;color:#ffda92;border:1px solid #536274;border-radius:24px;box-shadow:0 4px 14px #0006;padding:9px 17px;font-size:14px;font-weight:650;white-space:nowrap;pointer-events:none}
+#pull.ready{background:#ebca92;color:#171c22}
