@@ -28,8 +28,23 @@ const difficulty={BR:'Straightforward',RW:'Straightforward',GW:'Straightforward'
 function art(uuid,size){
  return 'https://cards.scryfall.io/'+size+'/front/'+uuid[0]+'/'+uuid[1]+'/'+uuid+'.jpg'
 }
-function showCard(name){
+function showCard(trigger){
+ const name=trigger.dataset.name
  const dialog=$('#zoom'),status=dialog.querySelector('small'),img=new Image()
+ const root=document.documentElement,y=scrollY,top=trigger.getBoundingClientRect().top
+ // Freeze the list before the browser moves focus to the modal.
+ root.style.setProperty('--card-offset',-y+'px')
+ root.classList.add('card-open')
+ dialog.onclose=()=>{
+  root.classList.remove('card-open')
+  root.style.removeProperty('--card-offset')
+  if(trigger.isConnected){
+   trigger.focus({preventScroll:true})
+   // Anchor to the same card even if the device unfolded while it was open.
+   window.scrollBy(0,trigger.getBoundingClientRect().top-top)
+  }else window.scrollTo(0,y)
+  dialog.onclose=null
+ }
  dialog.querySelector('b').textContent=name
  status.textContent='Loading card…'
  img.alt=name;img.crossOrigin='anonymous'
@@ -38,6 +53,7 @@ function showCard(name){
  img.onerror=()=>{if(img.isConnected){img.remove();status.textContent='Image unavailable. Check your connection.'}}
  $('#face').replaceChildren(img)
  dialog.showModal()
+ dialog.scrollTop=0
  img.src=art(cardInfo[name][0],'normal')
 }
 function gallery(names){
@@ -45,7 +61,7 @@ function gallery(names){
  const [uuid,r]=cardInfo[n]
  const label={C:'Common',U:'Uncommon',R:'Rare',M:'Mythic rare'}[r]
  const img=photos?'<img crossorigin="anonymous" loading="lazy" referrerpolicy="no-referrer" alt="" src="'+art(uuid,'small')+'" onerror="this.hidden=true">':''
- return '<button class="pick" data-name="'+n+'" onclick="showCard(this.dataset.name)">'+img+'<em class="'+r+'" aria-label="'+label+'">'+r+'</em>'+n+'</button>'
+ return '<button class="pick" data-name="'+n+'" onclick="showCard(this)">'+img+'<em class="'+r+'" aria-label="'+label+'">'+r+'</em>'+n+'</button>'
  }).join('')+'</div>'
 }
 function recommended(cards,id){

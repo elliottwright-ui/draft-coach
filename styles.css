@@ -88,7 +88,9 @@ aside{line-height:1.5}
 .photos em{margin-right:4px}
 .group{margin:18px 0 5px;font-size:15px}
 #toggle{width:100%;margin-bottom:7px;color:#ffda92}
-#zoom{color:inherit;background:#15212e;border:1px solid #485361;border-radius:16px;padding:12px;width:min(96vw,490px);max-width:96vw;max-height:92dvh;overflow:auto}
+html.card-open{overflow:hidden;overscroll-behavior:none}
+.card-open body{position:fixed;inset:var(--card-offset) 0 auto;width:100%}
+#zoom{position:fixed;inset:0;margin:auto;height:fit-content;color:inherit;background:#15212e;border:1px solid #485361;border-radius:16px;padding:12px;width:min(96vw,490px);max-width:96vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
 #zoom::backdrop{background:#04090edd}
 #zoom img{display:block;max-height:68dvh;max-width:100%;margin:10px auto;border-radius:14px}
 #zoom button{padding:0 15px}

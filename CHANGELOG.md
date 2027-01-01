@@ -2,6 +2,10 @@
 
 Changes are grouped by public milestone. See the [commit history](https://github.com/elliottwright-ui/draft-coach/commits/main/) for individual changes.
 
+## 1.1.1
+
+- Centre card previews in the visible screen and keep the list in place while a preview is open. Closing the preview restores focus and position to the tapped card.
+
 ## [1.1.0](https://github.com/elliottwright-ui/draft-coach/commit/31ad44aa67e5543362b2cbdbce3850ce5a9c4b8c)
 
 - Added offline launch for the guides and calculators, a web app manifest, install icons and an offline status footer.
