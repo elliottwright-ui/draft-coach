@@ -31,7 +31,8 @@ small,aside{color:#b2c1ce;font-size:14px;display:block}
 .row:last-child{border:none;padding-bottom:0}
 .row b{font-size:15px}
 .step button{width:42px;font-size:20px}
-output{text-align:center;width:38px;font-weight:650;font-variant-numeric:tabular-nums}
+.step input{width:44px;height:44px;padding:0;margin:0 3px;border:1px solid #46576b;background:#101923;color:inherit;border-radius:9px;text-align:center;font:650 17px system-ui;font-variant-numeric:tabular-nums;appearance:none}
+.step input:focus{outline:2px solid #ffda92;outline-offset:-2px}
 .good{color:#8ae0b1}.low{color:#f7bd84}
 .primary{width:100%}
 .link{background:none;color:#b9cad9;text-decoration:underline}
@@ -61,7 +62,7 @@ aside{line-height:1.5}
 .link{justify-self:center}
 @media(max-width:359px){
  header small{max-width:82px;font-size:9px}header{font-size:21px}nav button{font-size:14px}
- article{padding:10px}.step button{width:44px}output{width:30px}
+ article{padding:10px}.step button{width:44px}
 }
 @media(min-width:610px){
  body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:center;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
@@ -118,24 +119,44 @@ function lands([total,a,b,dual]){
 }
 function section(title,body){return '<article><h2>'+title+'</h2>'+body+'</article>'}
 function step(i,label,n,hint=''){
- return '<div class="row"><div><b>'+label+'</b>'+hint+'</div><div class="step"><button aria-label="Decrease '+label+'" onclick="change('+i+',-1)">−</button><output>'+n+'</output><button aria-label="Increase '+label+'" onclick="change('+i+',1)">+</button></div></div>'
+ return '<div class="row"><div><b>'+label+'</b>'+hint+'</div><div class="step"><button aria-label="Decrease '+label+'" onclick="change('+i+',-1)">−</button><input aria-label="'+label+'" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="2" value="'+n+'" onfocus="startEdit(this)" onclick="this.select()" oninput="typeCount(this,'+i+')" onblur="this.value=counts()['+i+']||0" onkeydown="if(event.key===\'Enter\')this.blur()"><button aria-label="Increase '+label+'" onclick="change('+i+',1)">+</button></div></div>'
 }
 function go(t){tab=t;render();window.scrollTo(0,0)}
 function choose(i){state.pair=i;save();render()}
 function data(){let id=decks[state.pair][0];return state.counts[id]??={deck:[],mana:[17,0,0,0]}}
+function counts(){return tab===1?data().deck:data().mana}
+function startEdit(field){
+ delete field.initialDuals
+ field.select()
+}
+function typeCount(field,i){
+ field.value=field.value.replace(/\D/g,'')
+ if(!field.value && tab===2 && i===0)return
+ // While typing 17, the first digit must not permanently discard dual lands.
+ if(tab===2 && i===0)data().mana[3]=(field.initialDuals??=data().mana[3])
+ setCount(i,Number(field.value))
+ if(field.value)field.value=counts()[i]
+ render(field)
+}
 function change(i,d){
- let arr=tab===1?data().deck:data().mana
+ setCount(i,(counts()[i]||0)+d)
+ render()
+}
+function setCount(i,value){
+ let arr=counts()
  let max=tab===1?40:[40,99,99,arr[0]][i]
- arr[i]=Math.min(max,Math.max(tab===2&&i===0?1:0,(arr[i]||0)+d))
+ arr[i]=Math.min(max,Math.max(tab===2&&i===0?1:0,value))
  if(tab===2)arr[3]=Math.min(arr[0],arr[3])
- save();render()
+ save()
 }
 function reset(){if(confirm('Reset just these counters for '+decks[state.pair][1]+'?')){if(tab===1)data().deck=[];else data().mana=[17,0,0,0];save();render()}}
-function render(){
+function render(editing){
  const [id,guild,theme,plan,trap,cards,targets]=decks[state.pair], [a,b]=[...id].map(c=>colours[c])
  const rows=targets.split('|').map(x=>x.split(':'))
+ if(!editing){
  $('nav').innerHTML=['Guides','Deck check','Lands'].map((n,i)=>'<button aria-pressed="'+(tab===i)+'" onclick="go('+i+')">'+n+'</button>').join('')
  $('#pair').innerHTML='<div class="choice" style="--a:'+a[2]+'22;--b:'+b[2]+'15"><div>'+[...id].map(c=>'<i style="background:'+colours[c][2]+'">'+c+'</i>').join('')+'</div><div><small>'+guild+' · '+a[0]+' / '+b[0]+'</small><h1>'+theme+'</h1></div><select aria-label="Colour pair" onchange="choose(this.selectedIndex)">'+decks.map(([pair,name,t],i)=>'<option '+(state.pair===i?'selected':'')+'>'+[...pair].map(c=>colours[c][0]).join('/')+' · '+t+'</option>').join('')+'</select></div>'
+ }
  let html=''
  const stack=body=>'<div class="stack">'+body+'</div>'
  const planBox=section('Game plan','<p>'+plan+'</p><small class="tip">'+trap+'</small>')
@@ -156,7 +177,19 @@ function render(){
  section('Basic lands to add',split?split.map((n,i)=>'<div class="row"><b>'+[a,b][i][1]+'</b><small>'+(n+m[3])+' sources</small><strong>'+n+'</strong></div>').join('')+'<p>'+split.reduce((s,n)=>s+n,0)+' basics + '+m[3]+' duals = '+m[0]+' lands</p>':'Enter mana symbols above.')+
  '<aside>Rough split by symbol count. Each dual supplies both colours. Favour early plays when close, especially if your dual lands enter tapped. Assumes only basics and on-colour duals.</aside>')
  }
- $('main').innerHTML=html
+ if(!editing){$('main').innerHTML=html;return}
+ // Keep the focused field and keyboard in place while updating feedback.
+ const next=document.createElement('div')
+ next.innerHTML=html
+ if(tab===1){
+  const row=editing.closest('.row')
+  const index=Array.from($('main').querySelectorAll('.row')).indexOf(row)
+  row.querySelector('small').replaceWith(next.querySelectorAll('.row')[index].querySelector('small'))
+ }else{
+  $('main').lastElementChild.replaceWith(next.lastElementChild)
+  const dual=$('main').querySelectorAll('input')[3]
+  if(dual!==editing)dual.value=data().mana[3]
+ }
 }
 render()
 </script>
