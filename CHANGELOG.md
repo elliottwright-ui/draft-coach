@@ -2,6 +2,10 @@
 
 Changes are grouped by public milestone. See the [commit history](https://github.com/elliottwright-ui/draft-coach/commits/main/) for individual changes.
 
+## 1.1.5
+
+- Added the [MH2 set symbol](https://svgs.scryfall.io/sets/mh2.svg) to the header and recommended cards. Rarity letters remain visible alongside the colour-coded symbols. The embedded artwork works offline.
+
 ## 1.1.4
 
 - Keep card previews within the screen's safe area and centre the Close button below the card so it stays clear of side status icons.

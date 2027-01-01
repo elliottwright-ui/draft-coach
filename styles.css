@@ -83,9 +83,21 @@ aside{line-height:1.5}
 .pick img{display:block;width:100%;aspect-ratio:146/204;border-radius:5px;margin:0 auto 6px}
 .photos .pick{display:block;align-self:start;border:0;padding:0;font-size:13px}
 .pick img[hidden]{display:none}
-.pick em{font:700 12px system-ui;display:inline-block;padding:2px 5px;border-radius:5px;color:#101923;background:#dde5eb}
-.pick em.U{background:#8ebcce}.pick em.R{background:#f4c576}.pick em.M{background:#ff9366}
-.photos em{margin-right:4px}
+
+.set-icon{width:26px;height:auto;flex:none;fill:currentColor;vertical-align:middle}
+header small{display:flex;gap:6px;align-items:center;text-align:left;max-width:none;white-space:nowrap;letter-spacing:1px}
+header .set-icon{width:34px;fill:url(#metalR)}
+header small abbr{display:none;text-decoration:none;font-size:13px}
+@media(max-width:350px),(min-width:610px) and (max-width:710px){
+ header small span{display:none}
+ header small abbr{display:block}
+ header .set-icon{width:28px}
+}
+.pick em{display:inline-flex;align-items:center;gap:4px;flex:none;width:42px;font:700 12px system-ui;color:#e5ebef;vertical-align:middle}
+.pick em.U{color:#adcde4}.pick em.R{color:#ffda86}.pick em.M{color:#ff9860}
+.U .set-icon{fill:url(#metalU)}.R .set-icon{fill:url(#metalR)}.M .set-icon{fill:url(#metalM)}
+.photos em{margin-right:4px;gap:2px;width:auto;font-size:11px}
+.photos .set-icon{width:20px}
 .group{margin:18px 0 5px;font-size:15px}
 #toggle{width:100%;margin-bottom:7px;color:#ffda92}
 html.card-open{overflow:hidden;overscroll-behavior:none}

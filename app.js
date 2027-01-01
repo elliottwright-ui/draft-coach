@@ -61,11 +61,11 @@ function gallery(names){
  const [uuid,r]=cardInfo[n]
  const label={C:'Common',U:'Uncommon',R:'Rare',M:'Mythic rare'}[r]
  const img=photos?'<img crossorigin="anonymous" loading="lazy" referrerpolicy="no-referrer" alt="" src="'+art(uuid,'small')+'" onerror="this.hidden=true">':''
- return '<button class="pick" data-name="'+n+'" onclick="showCard(this)">'+img+'<em class="'+r+'" aria-label="'+label+'">'+r+'</em>'+n+'</button>'
+ return '<button class="pick" data-name="'+n+'" onclick="showCard(this)">'+img+'<em class="'+r+'" title="'+label+'" aria-label="'+label+'"><svg class="set-icon" aria-hidden="true" viewBox="0 0 17 11"><use href="#mh2" width="17" height="11"/></svg>'+r+'</em>'+n+'</button>'
  }).join('')+'</div>'
 }
 function recommended(cards,id){
- return section('Recommended cards','<button id="toggle" onclick="photos=!photos;save();render()">'+(photos?'Hide':'Show')+' images</button><small>Tap a name for the full card. New images need a connection.</small><h3 class="group">Commons &amp; uncommons</h3>'+gallery(cards)+'<h3 class="group">Rares &amp; mythics</h3><small>Look out for these if they come your way.</small>'+gallery(rares[id])+'<small>Card images © Wizards of the Coast via Scryfall.</small>')
+ return section('Recommended cards','<button id="toggle" onclick="photos=!photos;save();render()">'+(photos?'Hide':'Show')+' images</button><small>Tap a name for the full card. New images need a connection.</small><h3 class="group">Commons &amp; uncommons</h3>'+gallery(cards)+'<h3 class="group">Rares &amp; mythics</h3><small>Look out for these if they come your way.</small>'+gallery(rares[id])+'<small>Card images and set symbol © Wizards of the Coast via Scryfall.</small>')
 }
 function early(i,v){(data().early??=[false,false])[i]=v;save();render($('main .early input'))}
 function warn(m,split,need,colors){
