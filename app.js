@@ -1,3 +1,5 @@
+const artwork={"BR":["Rakdos Headliner","aad6576b-605c-4007-a2a7-0d7550520d6d","Ekaterina Burmak"],"RW":["Arcbound Shikari","8d54c510-19bf-4da4-a51b-1caadf960654","Campbell White"],"WU":["Chrome Courier","a11d8da1-a183-470a-b4ed-2e35ac5ab9a9","Hector Ortiz"],"UB":["Lazotep Chancellor","82e68f3d-ef94-4651-a256-c72017f64b21","Josu Hernaiz"],"RG":["Goblin Anarchomancer","633a3423-501d-4b22-95a6-743233be521e","Joe Slucher"],"GW":["Arcus Acolyte","d8546eaa-1e64-4e70-b6a5-85892bab8c47","Volkan Baǵa"],"WB":["Graceful Restoration","f03d7c3c-02f2-4c42-bcfa-0b83de30f607","Robbie Trevino"],"UR":["Prophetic Titan","468b92ae-eb84-4548-a5e5-a07c79b77f7f","Slawomir Maniak"],"BG":["Ravenous Squirrel","9f44a15c-1bb4-4fb8-88a0-e4d3f2dee1b4","Dan Murayama Scott"],"GU":["Combine Chrysalis","f7d54ec2-a458-4e13-97b8-be99b7338548","Hector Ortiz"],"W":["Plains","d5aa2449-6b74-4319-858f-caa9282da5c1","Eric Peterson"],"U":["Island","423927e6-2419-4d88-b0c4-425e5cac1a3f","Donato Giancola"],"B":["Swamp","ac8546d1-bfea-4cf7-bfa1-48555ea81bd4","Jerry Tiritilli"],"R":["Mountain","a4be3032-c55b-43b5-9ae0-f4e7470f4f83","Heather Hudson"],"G":["Forest","17393110-c57e-487b-b07e-dc21a164efa7","John Avon"]};
+
 const $=s=>document.querySelector(s),key='mh2.notes.1'
 function loadState(){
  let raw
@@ -59,13 +61,13 @@ function showCard(trigger){
 function gallery(names){
  return '<div class="gallery'+(photos?' photos':'')+'">'+names.split('|').map(n=>{
  const [uuid,r]=cardInfo[n]
- const label={C:'Common',U:'Uncommon',R:'Rare',M:'Mythic rare'}[r]
+ const spoken={C:'Common',U:'Uncommon',R:'Rare',M:'Mythic rare'}[r]
  const img=photos?'<img crossorigin="anonymous" loading="lazy" referrerpolicy="no-referrer" alt="" src="'+art(uuid,'small')+'" onerror="this.hidden=true">':''
- return '<button class="pick" data-name="'+n+'" onclick="showCard(this)">'+img+'<em class="'+r+'" title="'+label+'" aria-label="'+label+'"><svg class="set-icon" aria-hidden="true" viewBox="0 0 17 11"><use href="#mh2" width="17" height="11"/></svg>'+r+'</em>'+n+'</button>'
+ return '<button class="pick" data-name="'+n+'" onclick="showCard(this)">'+img+'<em class="'+r+'" title="'+spoken+'" aria-label="'+spoken+'"><svg class="set-icon" aria-hidden="true" viewBox="0 0 17 11"><use href="#mh2" width="17" height="11"/></svg>'+r+'</em>'+n+'</button>'
  }).join('')+'</div>'
 }
 function recommended(cards,id){
- return section('Recommended cards','<button id="toggle" onclick="photos=!photos;save();render()">'+(photos?'Hide':'Show')+' images</button><small>Tap a name for the full card. New images need a connection.</small><h3 class="group">Commons &amp; uncommons</h3>'+gallery(cards)+'<h3 class="group">Rares &amp; mythics</h3><small>Look out for these if they come your way.</small>'+gallery(rares[id])+'<small>Card images and set symbol © Wizards of the Coast via Scryfall.</small>')
+ return section('Recommended cards','<button id="toggle" onclick="photos=!photos;save();render()">'+(photos?'Hide':'Show')+' images</button><small>Tap a name for the full card. New images need a connection.</small><h3 class="group">Commons &amp; uncommons</h3>'+gallery(cards)+'<h3 class="group">Rares &amp; mythics</h3><small>Look out for these if they come your way.</small>'+gallery(rares[id])+'<small>Images & symbols © Wizards of the Coast via Scryfall.</small>')
 }
 function early(i,v){(data().early??=[false,false])[i]=v;save();render($('main .early input'))}
 function warn(m,split,need,colors){
@@ -90,7 +92,7 @@ function lands([total,a,b,dual],need=[]){
 }
 function section(title,body){return '<article><h2>'+title+'</h2>'+body+'</article>'}
 function step(i,label,n,hint=''){
- return '<div class="row"><div><b>'+label+'</b>'+hint+'</div><div class="step"><button aria-label="Decrease '+label+'" onclick="change('+i+',-1)">−</button><input aria-label="'+label+'" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="2" value="'+n+'" onfocus="startEdit(this)" onclick="this.select()" oninput="typeCount(this,'+i+')" onblur="this.value=counts()['+i+']||0" onkeydown="if(event.key===\'Enter\')this.blur()"><button aria-label="Increase '+label+'" onclick="change('+i+',1)">+</button></div></div>'
+ const spoken=label.replace(/<[^>]+>/g,''); return '<div class="row"><div><b>'+label+'</b>'+hint+'</div><div class="step"><button aria-label="Decrease '+spoken+'" onclick="change('+i+',-1)">−</button><input aria-label="'+spoken+'" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="2" value="'+n+'" onfocus="startEdit(this)" onclick="this.select()" oninput="typeCount(this,'+i+')" onblur="this.value=counts()['+i+']||0" onkeydown="if(event.key===\'Enter\')this.blur()"><button aria-label="Increase '+spoken+'" onclick="change('+i+',1)">+</button></div></div>'
 }
 function go(t){
  if(tab===t)return
@@ -134,6 +136,26 @@ function feedback(n,r){
  const status=gap<=0?'Sufficient':gap<=Math.ceil(lo/3)?'Could use more':'Short by '+gap
  return '<small class="'+(gap<=0?'good':gap<=Math.ceil(lo/3)?'low':'short')+'">'+r+' · '+status+'</small>'
 }
+const tones={W:'#f7dfa8',B:'#9886ae',U:'#55acfc',R:'#ed6244',G:'#51c88a'}
+const styleNames=['Aggro','Aggro','Tempo','Control','Combo','Midrange','Reanimator','Tempo','Midrange','Value']
+function mana(c){
+ return '<img crossorigin="anonymous" referrerpolicy="no-referrer" onerror="this.hidden=true" class="mana" alt="'+c+'" src="https://svgs.scryfall.io/card-symbols/'+c+'.svg">'
+}
+function picker(id,theme,guild,a,b){
+ const options=decks.map(([pair,name,t],i)=>'<option '+(state.pair===i?'selected':'')+'>'+[...pair].map(c=>colours[c][0]).join('/')+' · '+t+'</option>').join('')
+ return '<div class="choose"><div class="pips">'+[...id].map(mana).join('')+'</div><div><small>'+a[0]+' / '+b[0]+'</small><b>'+guild+' · '+theme+'</b></div><select aria-label="Colour pair" onchange="choose(this.selectedIndex)">'+options+'</select></div>'
+}
+function frame(id,guild,theme,plan,trap,a,b){
+ const [card,uuid,artist]=artwork[id]
+ const emblem=document.querySelector('header svg').outerHTML
+ return '<article class="foil"><figure><img crossorigin="anonymous" onerror="this.parentNode.hidden=true" alt="'+card+'" referrerpolicy="no-referrer" src="'+art(uuid,'art_crop')+'"><figcaption>'+card+' · '+artist+'</figcaption></figure><div class="typebar"><b>'+styleNames[state.pair]+'</b><span>'+ (difficulty[id]||'Moderate')+'</span>'+emblem+'</div><div class="rules"><p>'+plan+'</p><div class="advice">'+trap+'</div></div></article>'
+}
+function landCards(id,split,m){
+ return '<div class="terrain">'+split.map((n,i)=>{
+ const [name,uuid,artist]=artwork[id[i]]
+ return '<div><img crossorigin="anonymous" onerror="this.hidden=true" alt="'+name+' by '+artist+'" src="'+art(uuid,'small')+'" referrerpolicy="no-referrer"><div class="amount">'+mana(id[i])+'<strong>'+n+'</strong></div><b>'+name+'</b><small>'+(n+m[3])+' sources</small></div>'
+ }).join('')+'</div>'
+}
 function render(editing){
  const [id,guild,theme,plan,trap,cards,targets]=decks[state.pair], [a,b]=[...id].map(c=>colours[c])
  const rows=targets.split('|').map(x=>x.split(':')).map(([label,range])=>[label,range.split('-')[0]+'+'])
@@ -146,11 +168,16 @@ function render(editing){
  }
  if(!editing){
  $('nav').innerHTML=['Guides','Deck check','Lands'].map((n,i)=>'<button aria-pressed="'+(tab===i)+'" onclick="go('+i+')">'+n+'</button>').join('')
- $('#pair').innerHTML='<div class="choice" style="--a:'+a[2]+'22;--b:'+b[2]+'15"><div>'+[...id].map(c=>'<i style="background:'+colours[c][2]+'">'+c+'</i>').join('')+'</div><div><small>'+guild+' · '+a[0]+' / '+b[0]+'</small><h1>'+theme+'</h1></div><select aria-label="Colour pair" onchange="choose(this.selectedIndex)">'+decks.map(([pair,name,t],i)=>'<option '+(state.pair===i?'selected':'')+'>'+[...pair].map(c=>colours[c][0]).join('/')+' · '+t+'</option>').join('')+'</select></div>'
+ document.body.dataset.tab=tab
+ document.body.style.setProperty('--one',tones[id[0]])
+ document.body.style.setProperty('--two',tones[id[1]])
+ $('#pair').innerHTML=picker(id,theme,guild,a,b)
+ $('#number').textContent=String(state.pair+1).padStart(3,'0')+' / 010'
+
  }
  let html=''
  const stack=body=>'<div class="stack">'+body+'</div>'
- const planBox=section('Game plan · '+(difficulty[id]||'Moderate'),'<p>'+plan+'</p><small class="tip">'+trap+'</small>')
+ const planBox=frame(id,guild,theme,plan,trap,a,b)
  const picks=tab===2||editing?'':recommended(cards,id)
  const resetButton='<button class="link" onclick="reset()">Reset '+(tab===1?'deck':'land')+' counters</button>'
  if(tab===0){
@@ -164,8 +191,8 @@ function render(editing){
  }else{
  const m=data().mana,need=data().early||[],split=lands(m,need)
  const checks=[a,b].map((c,i)=>'<label class="early"><input type="checkbox" '+(need[i]?'checked':'')+' onchange="early('+i+',this.checked)">I need '+c[0].toLowerCase()+' by turn two</label>').join('')
- html=stack(section('Mana requirements',['Total lands',a[0]+' symbols',b[0]+' symbols','Dual lands'].map((n,i)=>step(i,n,m[i])).join('')+'<small>Count coloured symbols on spells. A cost of 1'+id[0]+id[0]+' counts as two '+a[0].toLowerCase()+'. Include dual lands in the total.</small>'+checks)+resetButton)+stack(
- section('Basic lands to add',split?split.map((n,i)=>'<div class="row"><b>'+[a,b][i][1]+'</b><small>'+(n+m[3])+' sources</small><strong>'+n+'</strong></div>').join('')+'<p>'+split.reduce((s,n)=>s+n,0)+' basics + '+m[3]+' duals = '+m[0]+' lands</p>'+warn(m,split,need,[a,b]):'Enter mana symbols above.')+
+ html=stack(section('Mana requirements',['Total lands',a[0]+' symbols',b[0]+' symbols','Dual lands'].map((n,i)=>step(i,i===1||i===2?mana(id[i-1])+n:n,m[i])).join('')+'<small>Count coloured symbols on spells. A cost of 1'+id[0]+id[0]+' counts as two '+a[0].toLowerCase()+'. Include dual lands in the total.</small>'+checks)+resetButton)+stack(
+ section('Basic lands to add',split?landCards(id,split,m)+'<p>'+split.reduce((s,n)=>s+n,0)+' basics + '+m[3]+(m[3]===1?' dual = ':' duals = ')+m[0]+' lands</p>'+warn(m,split,need,[a,b]):'Enter mana symbols above.')+
  '<aside>Two main colours only. Aim for at least 7 sources per colour, 8 for early plays, when possible. Dual lands count for both. Check double costs separately.</aside>')
  }
  if(!editing){$('main').innerHTML=html;return}
@@ -196,8 +223,13 @@ addEventListener('resize',()=>{
  }
  remember()
 })
+
 const offline=$('#offline'),download=$('#download'),progress=$('#progress')
-const thumbs=Object.values(cardInfo).map(([id])=>art(id,'small'))
+const thumbs=[
+ ...Object.values(cardInfo).map(([id])=>art(id,'small')),
+ ...Object.entries(artwork).map(([key,[,uuid]])=>art(uuid,key.length===1?'small':'art_crop')),
+ ...[...'WUBRG'].map(c=>'https://svgs.scryfall.io/card-symbols/'+c+'.svg')
+]
 async function saveThumbs(){
  download.disabled=true
  let done=0
@@ -210,12 +242,12 @@ async function saveThumbs(){
     if(!await cache.match(url))await cache.put(url,response)
     await new Promise(resolve=>setTimeout(resolve,200))
    }
-   progress.textContent=++done+' of '+thumbs.length+' thumbnails saved'
+   progress.textContent=++done+' of '+thumbs.length+' images saved'
   }
   download.hidden=true
  }catch{
   progress.textContent=done+' saved. Check connection and available storage, then resume.'
-  download.textContent='Resume saving thumbnails'
+  download.textContent='Resume saving images'
  }finally{download.disabled=false}
 }
 let updateReady=false
@@ -235,7 +267,7 @@ async function setup(){
  download.onclick=saveThumbs
  const stored=await (await caches.open('draft-coach-images-1')).keys()
  const saved=new Set(stored.map(req=>req.url))
- if(thumbs.every(url=>saved.has(url)))progress.textContent='All thumbnails saved'
+ if(thumbs.every(url=>saved.has(url)))progress.textContent='All images saved'
  else download.hidden=false
  let lastCheck=Date.now()
  document.addEventListener('visibilitychange',()=>{
@@ -322,7 +354,7 @@ async function refreshApp(){
  hint.textContent='Refreshing'
  let timer,apply=false
  try{
-  if(!download.hidden&&download.disabled)throw 'Finish saving thumbnails first'
+  if(!download.hidden&&download.disabled)throw 'Finish saving images first'
   if($('#warning').textContent)throw 'Unable to save · refresh paused'
   if(!navigator.onLine)throw 'Offline · using saved version'
   const sw=navigator.serviceWorker,previous=sw?.controller
@@ -332,7 +364,8 @@ async function refreshApp(){
   // Static guides only need a page navigation when the installed release changed.
   apply=updateReady||!previous||previous!==sw?.controller
   if(!apply){
-   for(const img of document.querySelectorAll('.pick img[hidden]')){
+   for(const img of document.querySelectorAll('.pick img[hidden],.mana[hidden],.terrain img[hidden],.foil figure[hidden] img')){
+    if(img.closest('figure'))img.closest('figure').hidden=false
     img.hidden=false
     img.src=img.src
    }

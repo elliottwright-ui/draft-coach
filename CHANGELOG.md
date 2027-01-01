@@ -2,6 +2,12 @@
 
 Changes are grouped by public milestone. See the [commit history](https://github.com/elliottwright-ui/draft-coach/commits/main/) for individual changes.
 
+## 1.2.0
+
+- Added colour pair accents, mana symbols, illustrated strategy panels with artist credits and numbered guide footers.
+- Added basic land images next to calculated quantities and expanded optional offline image saving.
+- Kept saved counts and calculator defaults unchanged.
+
 ## 1.1.5
 
 - Added the [MH2 set symbol](https://svgs.scryfall.io/sets/mh2.svg) to the header and recommended cards. Rarity letters remain visible alongside the colour-coded symbols. The embedded artwork works offline.

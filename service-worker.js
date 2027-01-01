@@ -1,8 +1,8 @@
 const scope=self.registration.scope
 const prefix='draft-coach-shell-'
-const shell=prefix+'1.1.5'
+const shell=prefix+'1.2.0'
 const images='draft-coach-images-1'
-const files=['index.html','styles.css?v=1.1.5','mh2.js?v=1.1.5','app.js?v=1.1.5','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']
+const files=['index.html','styles.css?v=1.2.0','mh2.js?v=1.2.0','app.js?v=1.2.0','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']
 const urls=files.map(path=>new URL(path,scope).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(shell)
@@ -26,7 +26,7 @@ async function cached(request,key,name){
 self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url)
  if(request.method!=='GET')return
- if(url.origin==='https://cards.scryfall.io'&&/^\/(small|normal)\/front\//.test(url.pathname)){
+ if((url.origin==='https://svgs.scryfall.io'&&url.pathname.startsWith('/card-symbols/'))||url.origin==='https://cards.scryfall.io'&&/^\/(small|normal|art_crop)\/front\//.test(url.pathname)){
   event.respondWith(cached(request,request,images))
   return
  }

@@ -10,7 +10,7 @@ A mobile draft companion for **Magic: The Gathering — Modern Horizons 2 (MH2)*
 
 1. Open the app while online. On iPhone, use Safari → Share → **Add to Home Screen** and open the new icon.
 2. Check the footer **inside the app you plan to use**. Wait for **Guides & calculators ready offline**.
-3. Optionally tap **Save thumbnails offline** on Wi-Fi. This saves the 90 small MH2 images. Full-size cards are fetched individually when opened.
+3. Optionally tap **Save images offline** on Wi-Fi. This saves the 90 small MH2 images, 10 guide illustrations, five basic lands and five mana symbols. Full-size cards are fetched individually when opened.
 4. Try closing and reopening in airplane mode. Check that your guide and counters return. Reset any practice counts before drafting.
 
 Share the same link with the whole pod. Each player can use a separate device without joining a room or sharing a deck. Check with the organiser before using electronic notes at an event.
@@ -35,7 +35,7 @@ Deck and land counts are separate for each colour pair. The app also remembers y
 
 - No cross-device sync or backup. Clearing site data, private browsing, uninstalling or device storage pressure can remove data. Browser and Home Screen storage may be separate.
 - Tabs sharing the same storage can overwrite each other. Use separate devices or browser profiles for different players.
-- GitHub Pages serves the public app. Images come from Scryfall. Image requests can reveal which cards were requested to the image host. The app does not submit counters or deck lists to either service.
+- GitHub Pages serves the public app. Images and mana symbols come from Scryfall. Opening a guide loads its artwork automatically. Google Fonts serves Cinzel for headings, with a local fallback offline. Image requests can reveal which cards were requested to the image host. The app does not submit counters or deck lists to either service.
 
 ## Run locally
 

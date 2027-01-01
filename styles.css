@@ -170,3 +170,48 @@ body.dragging>:is(header,nav,#pair,main,#warning,footer,#pull){transition:none}
  body>:is(header,nav,#pair,main,#warning,footer,#pull){transition:none}
  #pull.busy span{animation:none}
 }
+
+html{background:#0b1018}
+body{background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--one) 15%,transparent),transparent 46%),radial-gradient(ellipse at top right,color-mix(in srgb,var(--two) 14%,transparent),transparent 52%),#0b1018;min-height:100svh;align-content:start}
+header>span,.choose b,.typebar b,h2{font-family:Cinzel,Georgia,serif;font-weight:700}
+header>span{font-size:20px;letter-spacing:-.75px;white-space:nowrap}
+h2{font-size:14px;letter-spacing:.45px;color:#f5d69d;text-transform:none}
+#pair{margin:0 0 10px}
+.choose,.foil{border:1px solid transparent;background:linear-gradient(115deg,#101823f2,#141721ed) padding-box,linear-gradient(110deg,var(--one),#efcc8f 48%,var(--two)) border-box;box-shadow:0 3px 12px #0003}
+.choose{display:flex;gap:12px;border-radius:14px;padding:10px 14px;align-items:center;position:relative}
+.choose:after{content:'';margin:0 4px 4px auto;width:9px;height:9px;border:solid #e8ca92;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none}
+.choose:focus-within{outline:2px solid #ffd895}
+.choose small{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#ddd5c7}
+.choose b{font-size:clamp(16px,4.8vw,22px);line-height:1.2;display:block;margin-top:3px}
+.pips{display:flex}
+.mana{height:21px;width:21px;vertical-align:middle;margin-right:6px;border-radius:50%;box-shadow:0 2px 2px #0007}
+.pips .mana{width:32px;height:32px;margin:0;outline:2px solid #121320}
+.pips .mana+.mana{margin-left:-2px}
+article{background:#151e2a;border-color:#35404c}
+.foil{padding:6px;border-radius:18px;background:linear-gradient(115deg,color-mix(in srgb,var(--one) 52%,#12141a),#201c22 45%,color-mix(in srgb,var(--two) 54%,#141923)) padding-box,linear-gradient(120deg,var(--one),#f6deb1,var(--two)) border-box}
+figure{margin:0;position:relative;aspect-ratio:2.17;overflow:hidden;border-radius:12px 12px 0 0;border:2px solid #13161b}
+figure img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+figcaption{position:absolute;inset:auto 0 0;padding:20px 9px 5px;text-align:right;font-size:10px;color:white;background:linear-gradient(transparent,#070910e0);text-shadow:0 1px 3px #000}
+.typebar{display:flex;align-items:center;gap:8px;padding:7px 10px;margin:-2px -3px;position:relative;border:2px solid #171821;box-shadow:inset 0 0 0 1px #f7d39985;border-radius:12px 4px;background:linear-gradient(105deg,color-mix(in srgb,var(--one) 30%,#17202b),#161b23 50%,color-mix(in srgb,var(--two) 28%,#131e2b));font-size:16px}
+.typebar span{font-size:12px;color:#e2d8cd}
+.typebar b{color:#fbe3b8}
+.typebar .set-icon{margin-left:auto;fill:url(#metalR)}
+.rules{border-radius:0 0 12px 12px;background:linear-gradient(115deg,color-mix(in srgb,var(--one) 9%,#f7edd6),color-mix(in srgb,var(--two) 7%,#f0e6d2));border:2px solid #141822;padding:12px;color:#201d1d;font-size:15px;line-height:1.42}
+.rules p{margin:0 0 9px}
+.advice{padding-top:9px;border-top:1px solid #453e3538;color:#473d36;font-size:14px}
+.terrain{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;margin:15px 0}
+.terrain>div>img{width:100%;max-width:146px;display:block;margin:auto;border-radius:8px;box-shadow:0 5px 15px #0007}
+.amount{display:flex;justify-content:center;align-items:center;margin:8px auto 1px}
+.terrain+p{text-align:center;border-top:1px solid #364250;padding-top:12px}
+.serial{font:600 12px monospace;color:#e6cca3;letter-spacing:1px;display:flex;justify-content:space-between}
+footer small{font-size:11px;margin-top:10px}
+nav{background:#090e16;border:1px solid #ffffff14}
+nav button[aria-pressed=true],.primary{background:linear-gradient(#ffe0a9,#dbb573)}
+@media(min-width:610px){#pair{margin:15px 0}.choose{padding:11px 16px}.pips .mana{height:36px;width:36px}}
+@media(max-width:365px),(min-width:610px) and (max-width:730px){header>span{font-size:17px}.typebar{gap:5px}.typebar b{font-size:14px}.choose{padding:9px;gap:9px}}
+@media(max-width:490px){.pick{font-size:14px}}
+@media(max-width:355px){header img{width:36px;height:36px}}
+.pick[data-name^="Asmoran"]{font-size:13px;letter-spacing:-.25px}
+.row b .mana{width:17px;height:17px;margin-right:5px;vertical-align:-3px}
+
+.foil figure[hidden],.terrain img[hidden],.mana[hidden]{display:none}
