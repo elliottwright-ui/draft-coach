@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10161d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Draft Coach"><title>Draft Coach</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#10161d;color:#f4f3ed;max-width:540px;padding:calc(18px + env(safe-area-inset-top)) 17px calc(36px + env(safe-area-inset-bottom));font:16px/1.4 system-ui;color-scheme:dark}
+header,.row,.choice,nav,.step{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{font:bold 23px Georgia}header small,h2{font:700 11px system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#e5bc79}
+nav{margin:18px 0;background:#080e14;border-radius:13px;padding:4px}
+button,select{font:600 15px system-ui;color:inherit;border:0;background:#273340;border-radius:10px;min-height:44px;cursor:pointer;touch-action:manipulation}
+nav button{flex:1;background:none;color:#aebdcc}
+button[aria-pressed=true],.primary{background:#ebca92;color:#171c22}
+.choice,article{background:#19232e;border:1px solid #2d3946;border-radius:16px;padding:15px;margin:12px 0}
+.choice{position:relative;gap:12px;background:linear-gradient(115deg,var(--a),var(--b)),#18232f}
+.choice:after{content:'⌄';margin-left:auto;font-size:23px}
+select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.choice:focus-within{outline:2px solid gold}
+i{font:700 15px Georgia;display:inline-grid;place-items:center;border-radius:50%;width:32px;height:32px;color:#111820;border:2px solid #18212b}i+i{margin-left:-6px}
+h1{font: bold 22px Georgia;margin:2px 0}
+h2{margin:0 0 9px}
+p{margin:6px 0 12px}p:last-child{margin-bottom:0}
+small,aside{color:#b2c1ce;font-size:14px;display:block}
+.row{gap:6px;padding:9px 0;border-bottom:1px solid #303c48}
+.row:last-child{border:none;padding-bottom:0}
+.row b{font-size:15px}
+.step button{width:42px;font-size:20px}
+output{text-align:center;width:38px;font-weight:650;font-variant-numeric:tabular-nums}
+.good{color:#8ae0b1}.low{color:#f7bd84}
+.primary{width:100%}
+.link{background:none;color:#b9cad9;text-decoration:underline}
+a{color:inherit}
+</style>
+<header>Draft Coach <small>Modern Horizons 2</small></header>
+<nav></nav><div id="pair"></div><main></main><aside id="warning"></aside>
+<script>
+const colours={W:['White','Plains','#fff2ca'],U:['Blue','Island','#79caff'],B:['Black','Swamp','#b5a3c9'],R:['Red','Mountain','#ff8971'],G:['Green','Forest','#8cd9a6']}
+// Pair, guild, theme, plan, trap, priority cards, suggested ranges
+const decks=[
+['BR','Rakdos','Madness','Discard for value, then cast madness spells at a discount. Clear blockers and race with cheap threats.','Leave mana to pay the madness cost. Kitchen Imp costs four without an outlet.','Terminal Agony|Hell Mongrel|Blazing Rootwalla|Kitchen Imp|Rakdos Headliner|Faithless Salvaging','Creatures:14-17|Early plays:6-8|Removal:3-5|Discard outlets:6-8|Madness cards:5-7'],
+['RW','Boros','Modular','Attack with cheap artifact creatures. When one dies, move its counters to another artifact creature and keep attacking.','Keep a spare artifact creature in play. A normal creature cannot receive modular counters.','Arcbound Shikari|Arcbound Mouser|Arcbound Prototype|Arcbound Tracker|Unholy Heat|Blacksmith’s Skill','Creatures:15-18|Early plays:7-10|Removal:3-5|Artifact creatures:10-14|Modular creatures:5-8'],
+['WU','Azorius','Affinity','Start with cheap artifacts and artifact lands. Use affinity to cast large threats early and win in the air.','Affinity only reduces generic mana. A hand full of expensive payoffs can stall.','Sojourner’s Companion|Chrome Courier|Steelfin Whale|Etherium Spinner|Razortide Bridge|Blacksmith’s Skill','Creatures:13-16|Early plays:6-9|Removal:3-5|Artifacts incl. lands:12-16|Affinity cards:4-7'],
+['UB','Dimir','Discard & cycling','Cycle cards or draw and discard to trigger payoffs. Block early, then win with an Army token or repeated damage.','Cycling counts as discarding. Milling does not trigger discard abilities.','Lazotep Chancellor|Feast of Sanity|Mental Journey|Tragic Fall|Bone Shards|Hell Mongrel','Creatures:12-16|Early plays:5-8|Removal:4-6|Cycling or outlets:7-10|Discard payoffs:3-5'],
+['RG','Gruul','Storm','Build a board first. Combine cheap spells with rebound or suspend to set up a swarm with Chatterstorm or a lethal attack with Spreading Insurrection.','Copies made by storm do not count as spells cast. Keep enough creatures to win without a big turn.','Goblin Anarchomancer|Chatterstorm|Galvanic Relay|Spreading Insurrection|Rift Sower|Abundant Harvest','Creatures:13-16|Early plays:6-9|Removal:3-5|Spells costing 1–2:8-12|Storm payoffs:2-4'],
+['GW','Selesnya','+1/+1 counters','Spread counters across several creatures, then proliferate to grow the whole team. Push damage through with trample.','Proliferate needs counters already in place. Take creatures that supply their own first.','Captured by Lagacs|Constable of the Realm|Bannerhide Krushok|Unbounded Potential|Smell Fear|Urban Daggertooth','Creatures:15-18|Early plays:6-9|Removal:3-5|Counter sources:7-10|Proliferate cards:2-4'],
+['WB','Orzhov','Reanimator','Discard, cycle or evoke a large creature. Bring it back cheaply and reuse its arrival ability to take over the board.','Prefer threats you can also cast. A hand of expensive creatures and no setup does very little.','Graceful Restoration|Late to Dinner|Soul of Migration|Vile Entomber|Bone Shards|Landscaper Colos','Creatures:14-17|Early plays:5-8|Removal:3-5|Graveyard setup:4-7|Revival spells:2-4|Large targets:3-5'],
+['UR','Izzet','Delirium','Get four different card types into your graveyard. Use improved removal to clear a path for cheap threats.','Count types, not cards. An artifact land contributes two types, but a sacrificed Treasure token leaves none.','Dragon’s Rage Channeler|Unholy Heat|Gouged Zealot|Lucid Dreams|Faithless Salvaging|Silverbluff Bridge','Creatures:12-15|Early plays:6-9|Removal:4-6|Types in deck:5-7|Graveyard setup:5-8|Delirium payoffs:3-5'],
+['BG','Golgari','Squirrels & sacrifice','Make several bodies per card. Trade tokens for removal or extra value, then finish with a wide attack.','Save creatures to block. Food and Clues cannot pay a cost that asks for a creature.','Ravenous Squirrel|Chatterstorm|Nested Shambler|Bone Shards|Drey Keeper|Funnel-Web Recluse','Creatures:14-17|Early plays:6-9|Removal:3-5|Token makers:6-9|Sacrifice outlets:3-5'],
+['GU','Simic','Tokens','Collect Clues, Food and Treasure. Use Junk Winder to tap blockers or turn spare tokens into flying threats with Combine Chrysalis.','Think before cashing in a token. It may be worth more as an affinity discount or a future 4/4.','Combine Chrysalis|Junk Winder|Wavesifter|Fae Offering|Hard Evidence|Tireless Provisioner','Creatures:13-16|Early plays:5-8|Interaction:3-5|Token makers:7-10|Token payoffs:2-4']
+]
+</script>
+
+
+<script>
+const $=s=>document.querySelector(s),key='mh2.notes.1'
+let state={pair:0,counts:{}},tab=0
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#warning').textContent='Storage unavailable. Keep this page open to retain counts.'}}
+function lands([total,a,b,dual]){
+ const slots=total-dual
+ if(!a&&!b)return null
+ const first=Math.max(0,Math.min(slots,Math.round((total+dual)*a/(a+b)-dual)))
+ return [first,slots-first]
+}
+function section(title,body){return '<article><h2>'+title+'</h2>'+body+'</article>'}
+function step(i,label,n,hint=''){
+ return '<div class="row"><div><b>'+label+'</b>'+hint+'</div><div class="step"><button aria-label="Decrease '+label+'" onclick="change('+i+',-1)">−</button><output>'+n+'</output><button aria-label="Increase '+label+'" onclick="change('+i+',1)">+</button></div></div>'
+}
+function go(t){tab=t;render();window.scrollTo(0,0)}
+function choose(i){state.pair=i;save();render()}
+function data(){let id=decks[state.pair][0];return state.counts[id]??={deck:[],mana:[17,0,0,0]}}
+function change(i,d){
+ let arr=tab===1?data().deck:data().mana
+ let max=tab===1?40:[40,99,99,arr[0]][i]
+ arr[i]=Math.min(max,Math.max(tab===2&&i===0?1:0,(arr[i]||0)+d))
+ if(tab===2)arr[3]=Math.min(arr[0],arr[3])
+ save();render()
+}
+function reset(){if(confirm('Reset just these counters for '+decks[state.pair][1]+'?')){if(tab===1)data().deck=[];else data().mana=[17,0,0,0];save();render()}}
+function render(){
+ const [id,guild,theme,plan,trap,cards,targets]=decks[state.pair], [a,b]=[...id].map(c=>colours[c])
+ const rows=targets.split('|').map(x=>x.split(':'))
+ $('nav').innerHTML=['Guides','Deck check','Lands'].map((n,i)=>'<button aria-pressed="'+(tab===i)+'" onclick="go('+i+')">'+n+'</button>').join('')
+ $('#pair').innerHTML='<div class="choice" style="--a:'+a[2]+'22;--b:'+b[2]+'15"><div>'+[...id].map(c=>'<i style="background:'+colours[c][2]+'">'+c+'</i>').join('')+'</div><div><small>'+guild+' · '+a[0]+' / '+b[0]+'</small><h1>'+theme+'</h1></div><select aria-label="Colour pair" onchange="choose(this.selectedIndex)">'+decks.map(([pair,name,t],i)=>'<option '+(state.pair===i?'selected':'')+'>'+[...pair].map(c=>colours[c][0]).join('/')+' · '+t+'</option>').join('')+'</select></div>'
+ let html=''
+ if(tab===0){
+ html=section('Game plan','<p>'+plan+'</p><small>'+trap+'</small>')+
+ section('Commons & uncommons',cards.split('|').map(c=>'<div class="row">'+c+'</div>').join(''))+
+ section('40-card deck · rough targets',rows.map(([name,r])=>'<div class="row">'+name+'<b>'+r+'</b></div>').join(''))+
+ '<button class="primary" onclick="go(1)">Check this deck →</button>'
+ }else if(tab===1){
+ html='<aside>Count your likely final deck. One card can fill several roles. Early plays work on turns one or two without setup.</aside>'+
+ section('40 cards · usually 23 spells and 17 lands',rows.map(([name,r],i)=>{
+ let n=data().deck[i]||0,[lo,hi]=r.split('-').map(Number)
+ let status=n<lo?(lo-n)+' short':n>hi?'Above range':'In range'
+ return step(i,name,n,'<small class="'+(n>=lo&&n<=hi?'good':'low')+'">'+r+' · '+status+'</small>')
+ }).join(''))+'<aside>These ranges are guides. Between packs, use the gaps to decide what to look for next.</aside>'
+ }else{
+ const m=data().mana,split=lands(m)
+ html=section('Mana requirements',['Total lands',a[0]+' symbols',b[0]+' symbols','Dual lands'].map((n,i)=>step(i,n,m[i])).join('')+'<small>Count coloured symbols on spells. A cost of 1'+id[0]+id[0]+' counts as two '+a[0].toLowerCase()+'. Include dual lands in the total.</small>')+
+ section('Basic lands to add',split?split.map((n,i)=>'<div class="row"><b>'+[a,b][i][1]+'</b><small>'+(n+m[3])+' sources</small><strong>'+n+'</strong></div>').join('')+'<p>'+split.reduce((s,n)=>s+n,0)+' basics + '+m[3]+' duals = '+m[0]+' lands</p>':'Enter mana symbols above.')+
+ '<aside>Rough split by symbol count. Each dual supplies both colours. Favour early plays when close, especially if your dual lands enter tapped. Assumes only basics and on-colour duals.</aside>'
+ }
+ $('main').innerHTML=html+(tab?'<button class="link" onclick="reset()">Reset '+(tab===1?'deck':'land')+' counters</button>':'')
+}
+render()
+</script>
+</html>
+
