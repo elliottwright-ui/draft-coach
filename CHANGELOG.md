@@ -2,6 +2,10 @@
 
 Changes are grouped by public milestone. See the [commit history](https://github.com/elliottwright-ui/draft-coach/commits/main/) for individual changes.
 
+## 1.2.1
+
+- Scale rounded corners with card size to hide white edges in the viewer, guide thumbnails and land results.
+
 ## 1.2.0
 
 - Added colour pair accents, mana symbols, illustrated strategy panels with artist credits and numbered guide footers.

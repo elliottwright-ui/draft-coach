@@ -80,7 +80,7 @@ aside{line-height:1.5}
 .gallery{display:grid;gap:5px}
 .gallery.photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
 .pick{display:flex;text-align:left;align-items:center;gap:9px;padding:4px;background:transparent;border-bottom:1px solid #344353;border-radius:0;font-size:15px;overflow-wrap:anywhere}
-.pick img{display:block;width:100%;aspect-ratio:146/204;border-radius:5px;margin:0 auto 6px}
+.pick img{display:block;width:100%;aspect-ratio:146/204;margin:0 auto 6px}
 .photos .pick{display:block;align-self:start;border:0;padding:0;font-size:13px}
 .pick img[hidden]{display:none}
 
@@ -118,7 +118,7 @@ html.card-open{overflow:hidden;overscroll-behavior:none}
 #zoom b{overflow-wrap:anywhere;max-width:100%;line-height:1.2;flex:none}
 #zoom small:empty,#face:empty{display:none}
 #face{min-height:0;max-width:100%;display:flex;justify-content:center}
-#zoom img{min-height:0;display:block;max-height:68dvh;max-width:100%;object-fit:contain;border-radius:12px}
+#zoom img{min-height:0;display:block;max-height:68dvh;max-width:100%;object-fit:contain;width:auto;height:auto}
 #zoom button{flex:none;width:min(100%,220px);min-height:46px;color:#171c22;background:#ebca92}
 .early{display:flex;min-height:44px;gap:10px;align-items:center}
 .early input{width:21px;height:21px;accent-color:#ebca92}
@@ -200,7 +200,7 @@ figcaption{position:absolute;inset:auto 0 0;padding:20px 9px 5px;text-align:righ
 .rules p{margin:0 0 9px}
 .advice{padding-top:9px;border-top:1px solid #453e3538;color:#473d36;font-size:14px}
 .terrain{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;margin:15px 0}
-.terrain>div>img{width:100%;max-width:146px;display:block;margin:auto;border-radius:8px;box-shadow:0 5px 15px #0007}
+.terrain>div>img{width:100%;max-width:146px;display:block;margin:auto;box-shadow:0 5px 15px #0007}
 .amount{display:flex;justify-content:center;align-items:center;margin:8px auto 1px}
 .terrain+p{text-align:center;border-top:1px solid #364250;padding-top:12px}
 .serial{font:600 12px monospace;color:#e6cca3;letter-spacing:1px;display:flex;justify-content:space-between}
@@ -215,3 +215,6 @@ nav button[aria-pressed=true],.primary{background:linear-gradient(#ffe0a9,#dbb57
 .row b .mana{width:17px;height:17px;margin-right:5px;vertical-align:-3px}
 
 .foil figure[hidden],.terrain img[hidden],.mana[hidden]{display:none}
+
+/* Match the printed corners at any card size, including the large viewer. */
+.pick img,.terrain>div>img,#zoom img{border-radius:7% / 5%}
