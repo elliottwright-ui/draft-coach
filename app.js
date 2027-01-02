@@ -91,8 +91,38 @@ function lands([total,a,b,dual],need=[]){
  return [first,slots-first]
 }
 function section(title,body){return '<article><h2>'+title+'</h2>'+body+'</article>'}
+const deckDefinitions={
+ 'Creatures':'Count each creature card, including artifact creatures. Leave out tokens.',
+ 'Early plays':'Cards you can use by turn two with just your lands, such as a cheap creature or removal spell.',
+ 'Creatures costing 1–2':'Creatures you can cast for one or two mana without help from other cards.',
+ 'Removal':'Cards that kill, exile or permanently disable an opposing creature.',
+ 'Discard outlets':'Cards that let you discard from your hand to enable madness.',
+ 'Madness cards':'Cards with madness that you can cast when you discard them.',
+ 'Artifact creatures':'Cards with both Artifact and Creature on the type line.',
+ 'Modular creatures':'Creatures with modular that can pass their +1/+1 counters to an artifact creature when they die.',
+ 'Artifacts incl. lands':'Count every artifact card, including artifact lands and artifact creatures.',
+ 'Affinity cards':'Cards with affinity for artifacts. Each artifact you control reduces the cost by one generic mana.',
+ 'Cycling or outlets':'Cards you can cycle or use to discard a card from your hand.',
+ 'Discard payoffs':'Cards that reward you for discarding, including when you cycle a card.',
+ 'Spells costing 1–2':'Spells you can cast for one or two mana, including creatures.',
+ 'Storm payoffs':'Spells with storm that copy themselves for each spell cast earlier that turn.',
+ 'Counter sources':'Cards that put +1/+1 counters on your creatures or enter with them.',
+ 'Proliferate cards':'Cards that say “proliferate” and can add to counters already in play.',
+ 'Graveyard setup':'Cards that help fill your graveyard by milling yourself or discarding cards.',
+ 'Revival spells':'Cards that bring a creature from your graveyard back to the battlefield.',
+ 'Large targets':'Big or expensive creatures worth bringing back with a revival spell.',
+ 'Types in deck':'Count each card type once. An artifact creature gives you two types. Land counts too.',
+ 'Delirium payoffs':'Cards that get stronger with four or more card types in your graveyard.',
+ 'Token makers':'Cards that create tokens. Count the card once, however many tokens it makes.',
+ 'Sacrifice outlets':'Cards that let you sacrifice your creatures or tokens for a benefit.',
+ 'Interaction':'Cards that disrupt opponents, such as removal, counterspells or spells that return creatures to hand.',
+ 'Token payoffs':'Cards that reward you for creating or controlling tokens.'
+}
 function step(i,label,n,hint=''){
- const spoken=label.replace(/<[^>]+>/g,''); return '<div class="row"><div><b>'+label+'</b>'+hint+'</div><div class="step"><button aria-label="Decrease '+spoken+'" onclick="change('+i+',-1)">−</button><input aria-label="'+spoken+'" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="2" value="'+n+'" onfocus="startEdit(this)" onclick="this.select()" oninput="typeCount(this,'+i+')" onblur="this.value=counts()['+i+']||0" onkeydown="if(event.key===\'Enter\')this.blur()"><button aria-label="Increase '+spoken+'" onclick="change('+i+',1)">+</button></div></div>'
+ const definition=tab===1?deckDefinitions[label]:null
+ const description=definition?' aria-describedby="count-'+i+'"':''
+ const note=definition?'<small class="definition" id="count-'+i+'">'+definition+'</small>':''
+ const spoken=label.replace(/<[^>]+>/g,''); return '<div class="row"><div><b>'+label+'</b>'+hint+'</div><div class="step"><button aria-label="Decrease '+spoken+'" onclick="change('+i+',-1)">−</button><input'+description+' aria-label="'+spoken+'" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="2" value="'+n+'" onfocus="startEdit(this)" onclick="this.select()" oninput="typeCount(this,'+i+')" onblur="this.value=counts()['+i+']||0" onkeydown="if(event.key===\'Enter\')this.blur()"><button aria-label="Increase '+spoken+'" onclick="change('+i+',1)">+</button></div>'+note+'</div>'
 }
 function go(t){
  if(tab===t)return
@@ -187,7 +217,7 @@ function render(editing){
  html=stack(section('40 cards · usually 23 spells and 17 lands',rows.map(([name,r],i)=>{
  const n=data().deck[i]||0
  return step(i,name,n,feedback(n,r))
- }).join(''))+resetButton)+stack(section('How to count','Use these as rough goals, not quotas. Count the same card in each role it fills. Early plays work by turn two without setup. Count cheap creatures only if you can cast them then without help.')+picks)
+ }).join(''))+resetButton)+stack(section('How to count','These are rough goals. Count each copy in every role it fills. For example, a two-mana artifact creature can count as a creature, an early play and an artifact.')+picks)
  }else{
  const m=data().mana,need=data().early||[],split=lands(m,need)
  const checks=[a,b].map((c,i)=>'<label class="early"><input type="checkbox" '+(need[i]?'checked':'')+' onchange="early('+i+',this.checked)">I need '+c[0].toLowerCase()+' by turn two</label>').join('')
