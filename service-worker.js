@@ -1,8 +1,8 @@
 const scope=self.registration.scope
 const prefix='draft-coach-shell-'
-const shell=prefix+'1.3.0'
+const shell=prefix+'1.3.1'
 const images='draft-coach-images-1'
-const files=['index.html','styles.css?v=1.3.0','mh2.js?v=1.3.0','keywords.js?v=1.3.0','app.js?v=1.3.0','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']
+const files=['index.html','styles.css?v=1.3.1','mh2.js?v=1.3.1','keywords.js?v=1.3.1','app.js?v=1.3.1','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']
 const urls=files.map(path=>new URL(path,scope).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(shell)

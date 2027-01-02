@@ -24,7 +24,7 @@ Share the same link with the whole pod. Each player can use a separate device wi
 | **Guides** | Tap the colour pair to switch strategies. Read the plan and common trap, check rough targets, then browse the recommendations. Tap a name or thumbnail for a larger card. |
 | **Deck check** | Count cards you expect to play. Type a number or tap −/+. One card can fill multiple roles, so the counters do **not** add up to deck size. Treat shortages as prompts, especially between packs. |
 | **Lands** | Enter the total number of lands, coloured symbols on your spells and the number of duals that produce both colours. Tick colours needed by turn two. The result tells you how many **basics to add**. |
-| **Keywords** | Tap a term for a short definition. The top picks follow your colour pair. Search all groups by name or definition, including tokens and common mistakes. Works offline. |
+| **Keywords** | Tap a key term for the selected colour pair to read its definition offline. |
 
 **Example** — With 17 lands, 10 black symbols, 8 red symbols and one black/red dual, add **9 Swamps and 7 Mountains**. That makes 17 lands and gives 10 black sources and 8 red sources. The dual occupies one slot. Check tapped lands and double-colour costs by hand.
 

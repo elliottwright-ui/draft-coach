@@ -2,6 +2,10 @@
 
 Changes are grouped by public milestone. See the [commit history](https://github.com/elliottwright-ui/draft-coach/commits/main/) for individual changes.
 
+## 1.3.1
+
+- Simplified Keywords to three to five terms for the selected pair. Removed search and the full glossary view.
+
 ## 1.3.0
 
 - Added a searchable offline Keywords tab with colour-pair shortcuts, tokens and rules reminders.

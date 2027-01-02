@@ -98,7 +98,6 @@ header small abbr{display:none;text-decoration:none;font-size:13px}
 .U .set-icon{fill:url(#metalU)}.R .set-icon{fill:url(#metalR)}.M .set-icon{fill:url(#metalM)}
 .photos em{margin-right:4px;gap:2px;width:auto;font-size:11px}
 .photos .set-icon{width:20px}
-.group{margin:18px 0 5px;font-size:15px}
 #toggle{width:100%;margin-bottom:7px;color:#ffda92}
 html.card-open{overflow:hidden;overscroll-behavior:none}
 .card-open body{position:fixed;inset:var(--card-offset) 0 auto;width:100%}
@@ -227,24 +226,19 @@ nav button{flex:1 0 auto;font-size:14px}
 @media(max-width:364px),(min-width:610px) and (max-width:730px){
  nav button{font-size:13px;padding-inline:2px}
 }
-.kwSearch,.featured{grid-column:1/-1}
-.kwSearch input{width:100%;min-height:46px;border:1px solid #49596a;border-radius:12px;background:#101923;color:#fff;font:16px system-ui;padding:10px 14px}
-.kwSearch input::placeholder{color:#b2c1ce}
-.kwSearch small:not(:empty){margin:8px 4px 0}
-.kwSearch input:focus,summary:focus-visible{outline:2px solid #ffda92}
-.featured,.group{background:#151f2c;border:1px solid #344353;border-radius:14px;padding:0 14px;min-width:0}
+.featured{grid-column:1/-1}
+summary:focus-visible{outline:2px solid #ffda92}
+.featured{background:#151f2c;border:1px solid #344353;border-radius:14px;padding:0 14px;min-width:0}
 .featured{padding-top:12px;border-color:#89724f}
 .featured h2{margin:0 0 3px}
 summary{min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;cursor:pointer;font-weight:600;touch-action:manipulation}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"";width:7px;height:7px;border-right:2px solid #ddbc84;border-bottom:2px solid #ddbc84;transform:rotate(45deg);margin:0 5px 4px;flex:none}
 details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
-.group>summary{color:#ffda92;font:700 16px Cinzel,Georgia,serif}
 .term{border-top:1px solid #344353}
 .term[open]>summary{color:#ffe2af}
 .term p{font-size:15px;line-height:1.46;color:#d6e2ee;margin:0 0 14px}
 .generic{display:inline-block;text-align:center;width:1.23em;line-height:1.23;background:#d4cec4;color:#111;border-radius:50%;font-weight:bold}
 @media(min-width:610px){
  .featured>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
- body[data-tab="3"] main>.stack:has(>.group:only-child[hidden]){display:none}
 }
