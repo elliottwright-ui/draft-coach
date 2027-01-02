@@ -5,7 +5,7 @@ function loadState(){
  let raw
  try{raw=JSON.parse(localStorage.getItem(key))}catch{}
  const valid=(n,max,fallback=0,min=0)=>Number.isInteger(n)&&n>=min&&n<=max?n:fallback
- const result={pair:valid(raw?.pair,decks.length-1),tab:valid(raw?.tab,2),photos:raw?.photos===true,counts:{}}
+ const result={pair:valid(raw?.pair,decks.length-1),tab:valid(raw?.tab,3),photos:raw?.photos===true,counts:{}}
  for(const [id,,,,,,targets] of decks){
   const saved=raw?.counts?.[id]
   if(!saved)continue
@@ -197,7 +197,7 @@ function render(editing){
   return
  }
  if(!editing){
- $('nav').innerHTML=['Guides','Deck check','Lands'].map((n,i)=>'<button aria-pressed="'+(tab===i)+'" onclick="go('+i+')">'+n+'</button>').join('')
+ $('nav').innerHTML=['Guides','Deck check','Lands','Keywords'].map((n,i)=>'<button aria-pressed="'+(tab===i)+'" onclick="go('+i+')">'+n+'</button>').join('')
  document.body.dataset.tab=tab
  document.body.style.setProperty('--one',tones[id[0]])
  document.body.style.setProperty('--two',tones[id[1]])
@@ -207,6 +207,7 @@ function render(editing){
  }
  let html=''
  const stack=body=>'<div class="stack">'+body+'</div>'
+ if(tab===3)return showKeywords(id,guild)
  const planBox=frame(id,guild,theme,plan,trap,a,b)
  const picks=tab===2||editing?'':recommended(cards,id)
  const resetButton='<button class="link" onclick="reset()">Reset '+(tab===1?'deck':'land')+' counters</button>'

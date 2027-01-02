@@ -2,6 +2,10 @@
 
 Changes are grouped by public milestone. See the [commit history](https://github.com/elliottwright-ui/draft-coach/commits/main/) for individual changes.
 
+## 1.3.0
+
+- Added a searchable offline Keywords tab with colour-pair shortcuts, tokens and rules reminders.
+
 ## 1.2.2
 
 - Added short counting instructions to every Deck check counter across all ten MH2 colour pairs.
